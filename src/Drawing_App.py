@@ -1,13 +1,14 @@
 import pygame as pg
 
 def start():
-    global screen
+
     pg.init()
     screen = pg.display.set_mode((400, 400))
-    loop()
+    loop(screen)
     
-def loop():
-    global screen
+    
+def loop(screen):
+    
 
     loop = 1
     while loop:
