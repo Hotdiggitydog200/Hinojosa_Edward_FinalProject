@@ -1,14 +1,12 @@
 import pygame as pg
 
-def start():
 
+def draw():
+    s
+    
+def loop():
     pg.init()
-    screen = pg.display.set_mode((400, 400))
-    loop(screen)
-    
-    
-def loop(screen):
-    
+    screen1 = pg.display.set_mode((400, 400))
 
     loop = 1
     while loop:
@@ -16,8 +14,5 @@ def loop(screen):
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 loop = 0
-            if event.type == pg.KEYDOWN:
-                if event.type == pg.k_s:
-                    pg.image.save(screen, 'image.png')
     pg.quit()    
-start()
+loop()
