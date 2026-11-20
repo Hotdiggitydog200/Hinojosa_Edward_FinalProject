@@ -10,6 +10,7 @@ def loop():
     screen1 = pg.display.set_mode((400, 400))
     clock = pg.time.Clock()
 
+    last_pos = None
     loop = 1
     while loop:
         #check interactions
@@ -21,10 +22,16 @@ def loop():
         pen_pressed = pg.mouse.get_pressed()
 
         if pen_pressed[0]:
-            pg.draw.circle(screen1, (255, 255, 255), pen_pos, 5)
+            if last_pos:
+                pg.draw.line(screen1, (255, 255, 255), last_pos, pen_pos, 1)
+
+            last_pos = pen_pos
+        else:
+            last_pos = None
+
 
         pg.display.flip()
-        clock.tick(60)
+        clock.tick(120)
 
     pg.quit()    
 
