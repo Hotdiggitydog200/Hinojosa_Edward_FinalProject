@@ -17,8 +17,38 @@ class App:
 
     def events(self):
 
-        
+        for event in pg.event.get():
+            if event.type == pg.QUIT:
+                self.running = False
 
+            self.manager.process_events(event)
+            if event.type == gui.UI_COLOUR_PICKER_COLOUR_PICKED:
+                self.pen_color = event.colour
+
+    def draw(self):
+        pen_pos = pg.mouse.get_pos()
+        pen_pressed = pg.mouse.get_pressed()
+
+        if pen_pressed[0]:
+            if self.last_pos:
+                pg.draw.line(self.screen1, self.pen_color,
+                              self.last_pos, self.pen_pos, 1)
+                self.last_pos = pen_pos
+            else:
+                self.last_pos = None
+
+    def loop(self):
+        while self.running:
+            time_delta = self.clock.tick(60) / 1000
+
+            self.events()
+            self.draw()
+
+            self.manager.update(time_delta)
+            self.manager.draw_ui(self.screen1)
+
+            pg.display.flip()
+        pg.quit()
 
     def wheel():
         picker = gui.windows.UIColourPickerDialog(
@@ -62,4 +92,4 @@ class App:
 
         pg.quit()    
 
-loop()
+App.loop()
