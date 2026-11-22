@@ -6,6 +6,10 @@ class App:
     def __init__(self):
         pg.init()
         self.screen1 = pg.display.set_mode((1000,800))
+        self.canvas = pg.Surface((1000, 800))
+        self.canvas.fill((0, 0, 0))
+
+
         self.clock = pg.time.Clock()
 
         self.manager = gui.UIManager((1000, 800))
@@ -15,9 +19,9 @@ class App:
         self.running = True
         self.color_button = gui.elements.UIButton(relative_rect=pg.Rect(10, 10, 120, 40),
                                                    text="color", manager=self.manager)
-        self.picker_open = False
 
 
+        
     def events(self):
 
         for event in pg.event.get():
@@ -33,27 +37,20 @@ class App:
                                                         (200, 100, 400, 400),
                                                         self.manager, 
                                                         initial_colour=self.pen_color)
-                    self.picker_open = True
-
+                    
             if event.type == gui.UI_COLOUR_PICKER_COLOUR_PICKED:
                 self.pen_color = event.colour
-                self.picker_open = False
 
-            if event.type == gui.UI_WINDOW_CLOSE:
-                if event.ui_element == self.color_picker:
-                    self.picker_open = False
-
+            
     def draw(self):
         pen_pos = pg.mouse.get_pos()
         pen_pressed = pg.mouse.get_pressed()
+        hovering = self.manager.get_hovering_any_element()
+        
 
-        if self.picker_open:
-            self.last_pos = None
-            return
-
-        if pen_pressed[0]:
+        if pen_pressed[0] and not hovering:
             if self.last_pos:
-                pg.draw.line(self.screen1, self.pen_color,
+                pg.draw.line(self.canvas, self.pen_color,
                               self.last_pos, pen_pos, 1)
             self.last_pos = pen_pos
         else:
@@ -65,6 +62,9 @@ class App:
 
             self.events()
             self.draw()
+
+            self.screen1.fill((30, 30, 30))
+            self.screen1.blit(self.canvas, (0,0))
 
             self.manager.update(time_delta)
             self.manager.draw_ui(self.screen1)
