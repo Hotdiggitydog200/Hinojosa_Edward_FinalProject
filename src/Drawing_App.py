@@ -15,11 +15,15 @@ class App:
         self.manager = gui.UIManager((1000, 800))
         self.last_pos = None
         self.pen_color = pg.Color(255, 255, 255)
+        self.pen_size = 1
 
         self.running = True
         self.color_button = gui.elements.UIButton(relative_rect=pg.Rect(10, 10, 120, 40),
                                                    text="color", manager=self.manager)
-
+        
+        self.size_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 60, 200, 30),
+                                                      start_value=self.pen_size,
+                                                      value_range=(1, 50), manager=self.manager)
 
         
     def events(self):
@@ -41,6 +45,10 @@ class App:
             if event.type == gui.UI_COLOUR_PICKER_COLOUR_PICKED:
                 self.pen_color = event.colour
 
+            if event.type == gui.UI_HORIZONTAL_SLIDER_MOVED:
+                if event.ui_element == self.size_slider:
+                    self.pen_size = event.value
+
             
     def draw(self):
         pen_pos = pg.mouse.get_pos()
@@ -51,7 +59,7 @@ class App:
         if pen_pressed[0] and not hovering:
             if self.last_pos:
                 pg.draw.line(self.canvas, self.pen_color,
-                              self.last_pos, pen_pos, 1)
+                              self.last_pos, pen_pos, int(self.pen_size))
             self.last_pos = pen_pos
         else:
             self.last_pos = None
