@@ -50,5 +50,5 @@ class App:
             pg.display.flip()
         pg.quit()
     
-
-App.loop()
+start_app = App()
+start_app.loop()
