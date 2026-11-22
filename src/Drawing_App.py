@@ -10,10 +10,11 @@ class App:
 
         self.manager = gui.UIManager((1000, 800))
         self.last_pos = None
-        self.pen_color = (255, 255, 255)
+        self.pen_color = pg.Color(255, 255, 255)
 
         self.running = True
-
+        self.color_button = gui.elements.UIButton(relative_rect=pg.Rect(10, 10, 120, 40),
+                                                   text="color", manager=self.manager)
 
     def events(self):
 
@@ -22,6 +23,15 @@ class App:
                 self.running = False
 
             self.manager.process_events(event)
+
+            if event.type == gui.UI_BUTTON_PRESSED:
+
+                if event.ui_element == self.color_button:
+                    self.color_picker = gui.windows.UIColourPickerDialog(pg.Rect
+                                                        (200, 100, 400, 400),
+                                                        self.manager, 
+                                                        initial_colour=self.pen_color)
+
             if event.type == gui.UI_COLOUR_PICKER_COLOUR_PICKED:
                 self.pen_color = event.colour
 
