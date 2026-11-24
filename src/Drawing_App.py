@@ -24,7 +24,7 @@ class App:
         self.size_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 60, 200, 30),
                                                       start_value=self.pen_size,
                                                       value_range=(1, 50), manager=self.manager)
-
+        self.clean_button = gui.element.UIButton(relative_rect=Rect(150, 10, 120, 40), text='clear',)
         
     def events(self):
 
@@ -57,9 +57,13 @@ class App:
         
 
         if pen_pressed[0] and not hovering:
+
             if self.last_pos:
+                size = int(self.pen_size)
+
                 pg.draw.line(self.canvas, self.pen_color,
                               self.last_pos, pen_pos, int(self.pen_size))
+                pg.draw.circle(self.canvas, self.pen_color, pen_pos, size // 2)
             self.last_pos = pen_pos
         else:
             self.last_pos = None
