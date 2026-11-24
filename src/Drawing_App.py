@@ -24,7 +24,8 @@ class App:
         self.size_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 60, 200, 30),
                                                       start_value=self.pen_size,
                                                       value_range=(1, 50), manager=self.manager)
-        self.clean_button = gui.element.UIButton(relative_rect=Rect(150, 10, 120, 40), text='clear',)
+        self.clean_button = gui.elements.UIButton(relative_rect=pg.Rect(150, 10, 120, 40), 
+                                                 text='clear', manager=self.manager)
         
     def events(self):
 
@@ -48,6 +49,9 @@ class App:
             if event.type == gui.UI_HORIZONTAL_SLIDER_MOVED:
                 if event.ui_element == self.size_slider:
                     self.pen_size = event.value
+            if event.type == gui.UI_BUTTON_PRESSED:
+                if event.ui_element == self.clean_button:
+                    self.canvas.fill((0, 0, 0))
 
             
     def draw(self):
