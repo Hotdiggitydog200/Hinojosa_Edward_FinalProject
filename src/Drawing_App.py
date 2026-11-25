@@ -61,13 +61,20 @@ class App:
         
 
         if pen_pressed[0] and not hovering:
+            if self.last_pos is not None:
+                start = pg.Vector2(self.last_pos)
+                end = pg.Vector2(pen_pos)
+                distance = start.distance_to(end)
+                spacing = max(1, self.pen_size / 4)
+                steps = max(1, int(distance / spacing))
 
-            if self.last_pos:
-                size = int(self.pen_size)
+                for step in range(steps + 1):
+                    point = start.lerp(end, step / steps)
+                    pg.draw.circle(self.canvas, self.pen_color,
+                                   (int(point.x), int(point.y)), 
+                                   int(self.pen_size / 2))
 
-                pg.draw.line(self.canvas, self.pen_color,
-                              self.last_pos, pen_pos, int(self.pen_size))
-                pg.draw.circle(self.canvas, self.pen_color, pen_pos, size // 2)
+            
             self.last_pos = pen_pos
         else:
             self.last_pos = None
