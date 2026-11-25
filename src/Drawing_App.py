@@ -17,6 +17,7 @@ class App:
         self.pen_color = pg.Color(255, 255, 255)
         self.pen_size = 1
         self.spacing = 5
+        self.to_next = self.spacing
 
         self.running = True
 
@@ -68,24 +69,38 @@ class App:
         
 
         if pen_pressed[0] and not hovering:
-            if self.last_pos is not None:
+            if self.last_pos is None:
+               pg.draw.circle(self.canvas, self.pen_color, 
+                                                pen_pos,
+                                                int(self.pen_size / 2)) 
+               self.to_next = self.spacing
+            else:
                 start = pg.Vector2(self.last_pos)
                 end = pg.Vector2(pen_pos)
-                distance = start.distance_to(end)
-                # spacing = max(1, self.pen_size / 4)
-                steps = max(1, int(distance / self.spacing))
+                direction = end - start
+                distance = direction.length()
 
-                for step in range(steps + 1):
-                    point = start.lerp(end, step / steps)
-                    pg.draw.circle(self.canvas, self.pen_color,
-                                   (int(point.x), int(point.y)), 
-                                   int(self.pen_size / 2))
+                if distance > 0:
+                    direction = direction.normalize()
+
+                    while distance >= self.to_next:
+                        start += direction * self.to_next
+                        pg.draw.circle(self.canvas, self.pen_color, 
+                                       (int(start.x), int(start.y)),
+                                       int(self.pen_size / 2))
+
+                        distance -= self.to_next
+                        self.to_next = self.spacing
 
             
+                self.to_next -= distance
+
             self.last_pos = pen_pos
+
         else:
             self.last_pos = None
-
+            self.to_next = self.spacing
+            
     def loop(self):
         while self.running:
             time_delta = self.clock.tick(60) / 1000
