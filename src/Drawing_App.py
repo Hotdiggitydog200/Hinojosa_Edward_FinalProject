@@ -16,8 +16,10 @@ class App:
         self.last_pos = None
         self.pen_color = pg.Color(255, 255, 255)
         self.pen_size = 1
+        self.spacing = 5
 
         self.running = True
+
         self.color_button = gui.elements.UIButton(relative_rect=pg.Rect(10, 10, 120, 40),
                                                    text="color", manager=self.manager)
         
@@ -26,6 +28,9 @@ class App:
                                                       value_range=(1, 50), manager=self.manager)
         self.clean_button = gui.elements.UIButton(relative_rect=pg.Rect(150, 10, 120, 40), 
                                                  text='clear', manager=self.manager)
+        self.spacing_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 100, 200, 30),
+                                                              start_value=self.spacing,
+                                                              value_range=(1, 50), manager=self.manager)
         
     def events(self):
 
@@ -49,6 +54,8 @@ class App:
             if event.type == gui.UI_HORIZONTAL_SLIDER_MOVED:
                 if event.ui_element == self.size_slider:
                     self.pen_size = event.value
+                if event.ui_element == self.spacing_slider:
+                    self.spacing = event.value
             if event.type == gui.UI_BUTTON_PRESSED:
                 if event.ui_element == self.clean_button:
                     self.canvas.fill((0, 0, 0))
@@ -65,8 +72,8 @@ class App:
                 start = pg.Vector2(self.last_pos)
                 end = pg.Vector2(pen_pos)
                 distance = start.distance_to(end)
-                spacing = max(1, self.pen_size / 4)
-                steps = max(1, int(distance / spacing))
+                # spacing = max(1, self.pen_size / 4)
+                steps = max(1, int(distance / self.spacing))
 
                 for step in range(steps + 1):
                     point = start.lerp(end, step / steps)
