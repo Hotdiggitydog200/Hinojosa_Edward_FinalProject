@@ -5,7 +5,7 @@ class App:
 
     def __init__(self):
         pg.init()
-        self.screen1 = pg.display.set_mode((1000,800))
+        self.screen1 = pg.display.set_mode((1000,800), pg.RESIZABLE)
         self.canvas = pg.Surface((1000, 800))
         self.canvas.fill((0, 0, 0))
 
@@ -31,7 +31,7 @@ class App:
                                                  text='clear', manager=self.manager)
         self.spacing_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 100, 200, 30),
                                                               start_value=self.spacing,
-                                                              value_range=(1, 50), manager=self.manager)
+                                                              value_range=(1, 100), manager=self.manager)
         
     def events(self):
 
@@ -61,6 +61,15 @@ class App:
                 if event.ui_element == self.clean_button:
                     self.canvas.fill((0, 0, 0))
 
+            if event.type == pg.VIDEORESIZE:
+                old_canvas = self.canvas
+                self.screen1 = pg.display.set_mode((event.w, event.h), pg.RESIZABLE)
+
+                self.canvas = pg.Surface((event.w, event.h))
+                self.canvas.fill((0, 0, 0))
+                self.canvas.blit(old_canvas, (0, 0))
+                self.manager.set_window_resolution((event.w, event.h))
+                self.last_pos = None
             
     def draw(self):
         pen_pos = pg.mouse.get_pos()
@@ -72,7 +81,7 @@ class App:
             if self.last_pos is None:
                pg.draw.circle(self.canvas, self.pen_color, 
                                                 pen_pos,
-                                                int(self.pen_size / 2)) 
+                                                int(self.pen_size)) 
                self.to_next = self.spacing
             else:
                 start = pg.Vector2(self.last_pos)
@@ -87,7 +96,7 @@ class App:
                         start += direction * self.to_next
                         pg.draw.circle(self.canvas, self.pen_color, 
                                        (int(start.x), int(start.y)),
-                                       int(self.pen_size / 2))
+                                       int(self.pen_size))
 
                         distance -= self.to_next
                         self.to_next = self.spacing
