@@ -6,10 +6,15 @@ class App:
     def __init__(self):
         pg.init()
         self.screen1 = pg.display.set_mode((1000,800), pg.RESIZABLE)
-        self.canvas = pg.Surface((1000, 800))
-        self.canvas.fill((0, 0, 0))
+        self.layers = []
+        for layer in range(3):
+            canvas = pg.Surface((1000, 800), pg.SRCALPHA)
+            canvas.fill((0, 0, 0, 0))
+            self.layers.append(canvas)
+        self.active_canvas = 0
+        self.canvas_visualbility = [True, True, True]
 
-
+        
         self.clock = pg.time.Clock()
 
         self.manager = gui.UIManager((1000, 800))
@@ -32,7 +37,18 @@ class App:
         self.spacing_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 100, 200, 30),
                                                               start_value=self.spacing,
                                                               value_range=(1, 100), manager=self.manager)
-        
+        self.layer_buttons = []
+        for button in range(3):
+            button = gui.elements.UIButton(relative_rect=pg.Rect(250 + button * 130, 60, 120, 40),
+                                            text=f'layer {button + 1}', manager=self.manager)
+            self.layer_buttons.append(button)
+
+        self.visibility_buttons = []
+        for i in range(3):
+            button = gui.elements.UIButton(relative_rect=pg.Rect(250 + i * 130, 110, 120, 40),
+                                            text='visible', manager=self.manager)
+            self.visibility_buttons.append(button)
+
     def events(self):
 
         for event in pg.event.get():
@@ -59,17 +75,40 @@ class App:
                     self.spacing = event.value
             if event.type == gui.UI_BUTTON_PRESSED:
                 if event.ui_element == self.clean_button:
-                    self.canvas.fill((0, 0, 0))
+                    self.layers[self.active_canvas].fill((0, 0, 0, 0))
 
             if event.type == pg.VIDEORESIZE:
-                old_canvas = self.canvas
+                #gotta store because we reseting
+                old_canvas = self.layers
                 self.screen1 = pg.display.set_mode((event.w, event.h), pg.RESIZABLE)
 
-                self.canvas = pg.Surface((event.w, event.h))
-                self.canvas.fill((0, 0, 0))
-                self.canvas.blit(old_canvas, (0, 0))
-                self.manager.set_window_resolution((event.w, event.h))
-                self.last_pos = None
+                self.layers = []
+                for old_layer in old_canvas:
+                    new_layer = pg.Surface((event.w, event.h), pg.SRCALPHA)
+                    new_layer.fill((0, 0, 0, 0))
+                    new_layer.blit(old_layer, (0,0))
+
+                    self.layers.append(new_layer)
+                    self.last_pos = None
+                    self.to_next = self.spacing
+
+            if event.type == gui.UI_BUTTON_PRESSED:
+                for i, button in enumerate(self.layer_buttons):
+                    if event.ui_element == button:
+                        self.active_canvas = i
+                        self.last_pos = None
+                        self.to_next = self.spacing
+
+                        print(self.active_canvas)
+
+            if event.type == gui.UI_BUTTON_PRESSED:
+                for i, button in enumerate(self.visibility_buttons):
+                    if event.ui_element == button:
+                        self.canvas_visualbility[i] = not self.canvas_visualbility[i]
+                        if self.canvas_visualbility[i]:
+                            button.set_text('visible')
+                        else:
+                            button.set_text('hidden')
             
     def draw(self):
         pen_pos = pg.mouse.get_pos()
@@ -79,7 +118,7 @@ class App:
 
         if pen_pressed[0] and not hovering:
             if self.last_pos is None:
-               pg.draw.circle(self.canvas, self.pen_color, 
+               pg.draw.circle(self.layers[self.active_canvas], self.pen_color, 
                                                 pen_pos,
                                                 int(self.pen_size)) 
                self.to_next = self.spacing
@@ -94,7 +133,7 @@ class App:
 
                     while distance >= self.to_next:
                         start += direction * self.to_next
-                        pg.draw.circle(self.canvas, self.pen_color, 
+                        pg.draw.circle(self.layers[self.active_canvas], self.pen_color, 
                                        (int(start.x), int(start.y)),
                                        int(self.pen_size))
 
@@ -118,7 +157,9 @@ class App:
             self.draw()
 
             self.screen1.fill((30, 30, 30))
-            self.screen1.blit(self.canvas, (0,0))
+            for i in range(3):
+                if self.canvas_visualbility[i]:
+                    self.screen1.blit(self.layers[i])
 
             self.manager.update(time_delta)
             self.manager.draw_ui(self.screen1)
