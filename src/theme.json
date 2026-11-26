@@ -3,10 +3,18 @@
     {
         "colours":
         {
-            "red": "#F4A6A6",
-            "blue": "A6C8F4",
-            "yellow": "#F5E6A6",
-            "green": "#F4A6A6"
+            "active_bg": "#F4A6A6",
+            "normal_bg": "#A6C8F4",
+            "hovered_bg": "#A8DDB5",
+            "normal_border": "#FCE5CD",
+            "normal_text": "#E69138"
+        },
+        "misc":
+        {
+             
+             "border_width": "3",
+             "shape": "rounded_rectangle"
+             
         }
     }
 }

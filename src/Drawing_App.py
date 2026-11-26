@@ -17,7 +17,7 @@ class App:
         
         self.clock = pg.time.Clock()
 
-        self.manager = gui.UIManager((1000, 800))
+        self.manager = gui.UIManager((1000, 800), "theme.json")
         self.last_pos = None
         self.pen_color = pg.Color(255, 255, 255)
         self.pen_size = 1
@@ -29,30 +29,30 @@ class App:
         self.running = True
 
         self.color_button = gui.elements.UIButton(relative_rect=pg.Rect(10, 10, 120, 40),
-                                                   text="color", manager=self.manager)
+                                                   text="color", manager=self.manager, object_id="defaults")
         
         self.size_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 60, 200, 30),
                                                       start_value=self.pen_size,
                                                       value_range=(1, 50), manager=self.manager)
         self.clean_button = gui.elements.UIButton(relative_rect=pg.Rect(150, 10, 120, 40), 
-                                                 text='clear', manager=self.manager)
+                                                 text='clear', manager=self.manager, object_id="defaults")
         self.spacing_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 100, 200, 30),
                                                               start_value=self.spacing,
                                                               value_range=(1, 100), manager=self.manager)
         self.layer_buttons = []
         for button in range(3):
             button = gui.elements.UIButton(relative_rect=pg.Rect(250 + button * 130, 60, 120, 40),
-                                            text=f'layer {button + 1}', manager=self.manager)
+                                            text=f'layer {button + 1}', manager=self.manager, object_id="defaults")
             self.layer_buttons.append(button)
 
         self.visibility_buttons = []
         for i in range(3):
             button = gui.elements.UIButton(relative_rect=pg.Rect(250 + i * 130, 110, 120, 40),
-                                            text='visible', manager=self.manager)
+                                            text='visible', manager=self.manager, object_id="defaults")
             self.visibility_buttons.append(button)
 
         self.eraser_button = gui.elements.UIButton(relative_rect=pg.Rect(280, 10, 120, 40),
-                                                   text='Eraser: OFF', manager=self.manager)
+                                                   text='Eraser: OFF', manager=self.manager, object_id="defaults")
 
     def events(self):
 
