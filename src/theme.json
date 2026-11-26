@@ -1,0 +1,12 @@
+{
+    "defaults":
+    {
+        "colours":
+        {
+            "red": "#F4A6A6",
+            "blue": "A6C8F4",
+            "yellow": "#F5E6A6",
+            "green": "#F4A6A6"
+        }
+    }
+}
