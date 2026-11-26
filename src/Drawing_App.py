@@ -24,6 +24,8 @@ class App:
         self.spacing = 5
         self.to_next = self.spacing
 
+        self.eraser = False
+
         self.running = True
 
         self.color_button = gui.elements.UIButton(relative_rect=pg.Rect(10, 10, 120, 40),
@@ -48,6 +50,9 @@ class App:
             button = gui.elements.UIButton(relative_rect=pg.Rect(250 + i * 130, 110, 120, 40),
                                             text='visible', manager=self.manager)
             self.visibility_buttons.append(button)
+
+        self.eraser_button = gui.elements.UIButton(relative_rect=pg.Rect(280, 10, 120, 40),
+                                                   text='Eraser: OFF', manager=self.manager)
 
     def events(self):
 
@@ -99,7 +104,7 @@ class App:
                         self.last_pos = None
                         self.to_next = self.spacing
 
-                        print(self.active_canvas)
+                        #print(self.active_canvas)
 
             if event.type == gui.UI_BUTTON_PRESSED:
                 for i, button in enumerate(self.visibility_buttons):
@@ -109,18 +114,29 @@ class App:
                             button.set_text('visible')
                         else:
                             button.set_text('hidden')
+            if event.type == gui.UI_BUTTON_PRESSED:
+                if event.ui_element == self.eraser_button:
+                    self.eraser = not self.eraser
+                if self.eraser:
+                    self.eraser_button.set_text('Eraser: ON')
+                else:
+                    self.eraser_button.set_text('Eraser: OFF')
             
     def draw(self):
         pen_pos = pg.mouse.get_pos()
         pen_pressed = pg.mouse.get_pressed()
         hovering = self.manager.get_hovering_any_element()
-        
+
+        if self.eraser:
+            draw_color = (0, 0, 0, 0)
+        else:
+            draw_color = self.pen_color
 
         if pen_pressed[0] and not hovering:
             if self.last_pos is None:
-               pg.draw.circle(self.layers[self.active_canvas], self.pen_color, 
+               pg.draw.circle(self.layers[self.active_canvas], draw_color, 
                                                 pen_pos,
-                                                int(self.pen_size)) 
+                                                int(self.pen_size))
                self.to_next = self.spacing
             else:
                 start = pg.Vector2(self.last_pos)
@@ -133,7 +149,7 @@ class App:
 
                     while distance >= self.to_next:
                         start += direction * self.to_next
-                        pg.draw.circle(self.layers[self.active_canvas], self.pen_color, 
+                        pg.draw.circle(self.layers[self.active_canvas], draw_color, 
                                        (int(start.x), int(start.y)),
                                        int(self.pen_size))
 
