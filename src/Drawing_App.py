@@ -31,23 +31,27 @@ class App:
         self.color_button = gui.elements.UIButton(relative_rect=pg.Rect(10, 10, 120, 40),
                                                    text="color", manager=self.manager, object_id="defaults")
         
-        self.size_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 60, 200, 30),
+        self.size_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 70, 200, 30),
                                                       start_value=self.pen_size,
                                                       value_range=(1, 50), manager=self.manager)
         self.clean_button = gui.elements.UIButton(relative_rect=pg.Rect(150, 10, 120, 40), 
                                                  text='clear', manager=self.manager, object_id="defaults")
-        self.spacing_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 100, 200, 30),
+        self.spacing_slider = gui.elements.UIHorizontalSlider(relative_rect=pg.Rect(10, 120, 200, 30),
                                                               start_value=self.spacing,
                                                               value_range=(1, 100), manager=self.manager)
+        self.spacing_label = gui.elements.UILabel(relative_rect=pg.Rect(10, 100, 200, 25), text= (f'Brush Spacing: {int(self.spacing)}'), manager=self.manager)
+        self.size_label = gui.elements.UILabel(relative_rect=pg.Rect(10, 50, 200, 25), text= (f'Brush Size: {int(self.pen_size)}'), manager=self.manager)
+
+        
         self.layer_buttons = []
         for button in range(3):
-            button = gui.elements.UIButton(relative_rect=pg.Rect(250 + button * 130, 60, 120, 40),
+            button = gui.elements.UIButton(relative_rect=pg.Rect(410 + button * 130, 10, 120, 40),
                                             text=f'layer {button + 1}', manager=self.manager, object_id="defaults")
             self.layer_buttons.append(button)
 
         self.visibility_buttons = []
         for i in range(3):
-            button = gui.elements.UIButton(relative_rect=pg.Rect(250 + i * 130, 110, 120, 40),
+            button = gui.elements.UIButton(relative_rect=pg.Rect(410 + i * 130, 50, 120, 40),
                                             text='visible', manager=self.manager, object_id="defaults")
             self.visibility_buttons.append(button)
 
@@ -76,8 +80,11 @@ class App:
             if event.type == gui.UI_HORIZONTAL_SLIDER_MOVED:
                 if event.ui_element == self.size_slider:
                     self.pen_size = event.value
+                    self.size_label.set_text(f'Brush Size: {int(self.pen_size)}')
                 if event.ui_element == self.spacing_slider:
                     self.spacing = event.value
+                    self.spacing_label.set_text(f'Brush Spacing: {int(self.spacing)}')
+
             if event.type == gui.UI_BUTTON_PRESSED:
                 if event.ui_element == self.clean_button:
                     self.layers[self.active_canvas].fill((0, 0, 0, 0))
