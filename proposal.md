@@ -1,41 +1,22 @@
+## Drawing App  (Title)
+
 # Hinojosa_Edward_FinalProject
 
 ## Repository
 https://github.com/Hotdiggitydog200/Hinojosa_Edward_FinalProject
 
 ## Description
-I will create a program in Python that allows the user to draw a picture. It will have basic features such as drawing, picking colors, etc
+My program is a drawing app which lets you draw in an adjustable window. This drawing app allows you to
+change the color, size, spacing, and shape of your brush. There is also the ability to utilize 3 different
+drawing layers which can all be individually hidden and cleared. There is also an eraser option.
 
-## Features
-- drawing
-	- The program should allow the user to use their mouse to draw lines on a canvas
-- color picking
-	- Be able to change the color of the drawing brush. 
-- adjust/change brushes
-	- Be able to adjust the size and spacing of your brush and even the shape.
+The code is all in one class, with most of the self variables created in the init function, and the UI created in init as well.
+The event loop is in its own events function, which tracks UI interactions. 
+The drawing logic is in its own function. 
+All of these work together in the final loop function.
 
-## Challenges
-- Need to learn how to receive input from a mouse and how to use it to draw pixels. 
-- Need to learn to make buttons that can make change settings in my game loop.
-- Need to learn how to change resolution.
+The theme.json file is used to create the theme colors for the ui; Used with pygame.gui.
+Drawing_App.py is the code for the app.
 
-## Outcomes
-Ideal Outcome:
-- The ideal outcome is creating a program where I can draw a picture using many different colors with a simple, useable ui and that can use custom brushes, with many features. 
-
-Minimal Viable Outcome:
-- can draw multiple colors, with an adjustable brush size and shape. 
-
-## Milestones
-
-- Week 1
-  1. Create a canvas
-  2. Create the ability to draw on this canvas
-
-- Week 2
-  1. Create a way to change the color of the brush as the program runs
-  2. Create a way to change the size and shape of the brush. 
-
-- Week N (Final)
-  1. Add a way to change the resolution of the canvas
-  2. Add any additional features such as layers or filters or just debug. 
+Future design choices would be adding a way to show what each layer has in it like a mini preview under each button to make the layers more intuitive. 
+Also adding a way to change the hardness of the brush.
